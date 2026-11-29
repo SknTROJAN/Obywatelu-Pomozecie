@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c42b2d6sxypr0"]
+[gd_scene format=3 uid="uid://c0rxvt55iaiqk"]
 
 [ext_resource type="Texture2D" uid="uid://b6pesuaq36r17" path="res://Assets/wall_center.jpg" id="1_n08v1"]
 [ext_resource type="Texture2D" uid="uid://bbr44kf3vtty1" path="res://Assets/floor.jpg" id="1_sqfc8"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dvbd4b4qlbolb" path="res://Assets/desk.png" id="2_rcw3e"]
 [ext_resource type="Texture2D" uid="uid://bnk0n3f6jk27d" path="res://Assets/wall_right.jpg" id="3_n08v1"]
 [ext_resource type="Texture2D" uid="uid://c18sapulwe8k2" path="res://Assets/chair.png" id="5_or844"]
+[ext_resource type="Script" uid="uid://hsvwifs5iddy" path="res://Scripts/DeskScene/UserForm.cs" id="7_or844"]
 
 [node name="Desk" type="Node2D" unique_id=277228725]
 
@@ -15,7 +16,7 @@
 position = Vector2(-823, 481.99997)
 scale = Vector2(0.8694195, 0.8694196)
 texture = ExtResource("1_sqfc8")
-polygon = PackedVector2Array(0, 0, 0, 896, 4800, 896, 4800, 0)
+polygon = PackedVector2Array(-6.901123, -33.35559, 0, 896, 4800, 896, 4800, 0, 2138.2085, -49.458252)
 uv = PackedVector2Array(0, 0, 0, 896, 4800, 896, 4800, 0)
 
 [node name="LeftWall" type="Polygon2D" parent="Enviorment" unique_id=1815629356]
@@ -54,3 +55,33 @@ texture = ExtResource("2_rcw3e")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=193541911]
 position = Vector2(978, 543)
+
+[node name="UserForm" type="Control" parent="." unique_id=1922243876]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_or844")
+
+[node name="UserPromptTextEdit" type="TextEdit" parent="UserForm" unique_id=557011019]
+layout_mode = 0
+offset_left = 629.0
+offset_top = 867.0
+offset_right = 1295.0
+offset_bottom = 973.0
+theme_override_font_sizes/font_size = 20
+emoji_menu_enabled = false
+wrap_mode = 1
+
+[node name="SubmitButton" type="Button" parent="UserForm" unique_id=373323628]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 912.0
+offset_top = 1006.0
+offset_right = 1012.0
+offset_bottom = 1037.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Zatwierdź"
