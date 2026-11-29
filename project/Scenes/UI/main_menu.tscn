@@ -1,0 +1,105 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/MainMenu.cs" id="1_script"]
+[ext_resource type="Theme" path="res://Assets/main_menu_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://Assets/menu_bg_placeholder.jpg" id="3_bg"]
+
+[node name="MainMenu" type="Control"]
+editor_description = "Menu główne gry. Logika przycisków: Scripts/UI/MainMenu.cs. Cały wygląd (przyciski, czcionki, kolory, tytuł): Assets/main_menu_theme.tres. Instrukcja podmiany grafik: docs/main_menu.md"
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+editor_description = "PLACEHOLDER: tło menu. Podmień teksturę (pole Texture) na finalną grafikę 1920x1080. Obraz sam się skaluje i przycina do ekranu."
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="."]
+editor_description = "Trzyma tytuł i przyciski na środku ekranu - nie ustawiajcie im pozycji ręcznie, kontenery robią to same."
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+editor_description = "Tytuł + przyciski jeden pod drugim. Odstęp między tytułem a przyciskami: Theme Overrides > Constants > Separation."
+layout_mode = 2
+theme_override_constants/separation = 120
+
+[node name="Title" type="Label" parent="Center/Content"]
+editor_description = "PLACEHOLDER: tytuł gry. Wygląd (czcionka, rozmiar, kolor, obrys, cień) ustawiacie w Assets/main_menu_theme.tres -> typ TitleLabel. Jak będzie logo, można ten Label zamienić na TextureRect."
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "OBYWATELU, POMOŻECIE?"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Content"]
+editor_description = "Przyciski menu. Odstęp między przyciskami: Theme Overrides > Constants > Separation. Wygląd przycisków: Assets/main_menu_theme.tres -> typ Button."
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 22
+
+[node name="StartButton" type="Button" parent="Center/Content/Buttons"]
+unique_name_in_owner = true
+editor_description = "Start gry. Scenę, która ma się odpalić, ustawiacie w inspektorze węzła MainMenu (pole Game Scene Path). NIE ZMIENIAJCIE NAZWY węzła - kod szuka go po %StartButton. Ramka (pomarańczowa): Assets/main_menu_theme.tres -> typ OrangeButton."
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_type_variation = &"OrangeButton"
+text = "Start"
+
+[node name="SettingsButton" type="Button" parent="Center/Content/Buttons"]
+unique_name_in_owner = true
+editor_description = "Ustawienia - na razie tylko komunikat w konsoli (ekran ustawień to zadanie #10). NIE ZMIENIAJCIE NAZWY węzła - kod szuka go po %SettingsButton. Ramka (niebieska): Assets/main_menu_theme.tres -> typ BlueButton."
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_type_variation = &"BlueButton"
+text = "Settings"
+
+[node name="CreditsButton" type="Button" parent="Center/Content/Buttons"]
+unique_name_in_owner = true
+editor_description = "Autorzy - na razie tylko komunikat w konsoli. NIE ZMIENIAJCIE NAZWY węzła - kod szuka go po %CreditsButton."
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+text = "Credits"
+
+[node name="ExitButton" type="Button" parent="Center/Content/Buttons"]
+unique_name_in_owner = true
+editor_description = "Wyjście z gry. NIE ZMIENIAJCIE NAZWY węzła - kod szuka go po %ExitButton. Ramka (czerwona): Assets/main_menu_theme.tres -> typ RedButton."
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_type_variation = &"RedButton"
+text = "Exit"
+
+[node name="VersionLabel" type="Label" parent="."]
+editor_description = "PLACEHOLDER: numer wersji w prawym dolnym rogu. Wygląd: Assets/main_menu_theme.tres -> typ VersionLabel. Przy nowej wersji zmieńcie tekst tutaj i stałą Version w Scripts/Core/Main.cs."
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -60.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"VersionLabel"
+text = "v0.0.1"
+horizontal_alignment = 2
+vertical_alignment = 2
