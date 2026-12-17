@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cec8a4fldqt8q"]
+
+[ext_resource type="Script" uid="uid://bvd22tqm4e03f" path="res://Scripts/DeskScene/CloseDrawerBackground.cs" id="1_0pvnw"]
+[ext_resource type="Texture2D" uid="uid://b2e7kwy0d5bgl" path="res://Assets/drawer.png" id="1_iovx7"]
+[ext_resource type="Texture2D" uid="uid://dlm8dq4hqok5k" path="res://Assets/x.png" id="2_bldlu"]
+[ext_resource type="Script" uid="uid://t5mriitmaqu1" path="res://Scripts/DeskScene/CloseDrawerButton.cs" id="4_brtky"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_scns0"]
+
+[node name="DeskDrawer" type="Node2D" unique_id=800571397]
+
+[node name="Control" type="Control" parent="." unique_id=631289052]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CloseDrawer" type="Button" parent="Control" unique_id=702120297]
+layout_mode = 0
+offset_left = -819.0
+offset_top = -518.0
+offset_right = -643.0
+offset_bottom = -342.0
+icon = ExtResource("2_bldlu")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_brtky")
+
+[node name="TextureButton" type="TextureButton" parent="Control" unique_id=227978540]
+modulate = Color(0, 0, 0, 0.29411766)
+layout_mode = 0
+offset_left = -2489.0
+offset_top = -2453.0
+offset_right = 2511.0
+offset_bottom = 2547.0
+texture_normal = SubResource("CanvasTexture_scns0")
+stretch_mode = 0
+script = ExtResource("1_0pvnw")
+
+[node name="Drawer" type="Sprite2D" parent="." unique_id=77249307]
+z_index = 10
+position = Vector2(25, -12.000008)
+scale = Vector2(0.8093262, 0.8093262)
+texture = ExtResource("1_iovx7")
