@@ -1,13 +1,25 @@
 using System;
+using System.Text.Json.Serialization;
 using dotenv.net;
 using OP_API.Services;
+using Scalar.AspNetCore;
 
 
 DotEnv.Load(options: new DotEnvOptions(probeForEnv: true));
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
+
+builder.Services.AddOpenApi();
+
+builder.Services.AddSingleton<ICaseRepository, CaseRepository>();
+builder.Services.AddSingleton<ISessionStore, InMemorySessionStore>();
+builder.Services.AddSingleton<IInterrogationEngine, InterrogationEngine>();
 
 builder.Services.AddHttpClient<IDialogueService, DialogueService>(client =>
 {
@@ -25,6 +37,12 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
 
 app.UseCors();
 

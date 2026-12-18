@@ -5,6 +5,9 @@ namespace OP_API.Services;
 
 public interface IDialogueService
 {
-    Task<InterrogationTurnResponse> ProcessTurnAsync(SuspectContext context, string playerInput);
-    SuspectContext CreateInitialContext();
+    IReadOnlyList<CaseSummaryDto> GetAvailableCases();
+    InitialContextResponse CreateInitialContext(string? caseId = null);
+    Task<InterrogationTurnResponse> ProcessTurnAsync(InterrogationTurnRequest request, CancellationToken cancellationToken = default);
+    VerdictResponse SubmitVerdict(VerdictRequest request);
+    SessionExportDto GetSessionExport(string sessionId);
 }

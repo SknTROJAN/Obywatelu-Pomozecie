@@ -1,0 +1,310 @@
+/* Modul sceny pokoju przesluchan (PRL 1984 / moodboard paleta 1 + 2) */
+
+.stage-root [hidden] {
+    display: none !important;
+}
+
+.stage-root {
+    --stress-norm: 0.25;
+    --patience-norm: 1;
+    --trust-norm: 0.2;
+    --cue-tint: rgba(201, 138, 44, 0.14);
+
+    background: #121516;
+    border-bottom: 1px solid var(--border-steel, #3d474a);
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+}
+
+.stage-viewport {
+    position: relative;
+    height: 176px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(201, 138, 44, 0.16) 0%, rgba(18, 21, 22, 0.94) 68%),
+        linear-gradient(180deg, #1b2022 0%, #101314 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Stozek swiatla lampy przesluchan reagujacy na stres */
+.stage-light-cone {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse 46% 88% at 50% 8%,
+        var(--cue-tint) 0%,
+        rgba(201, 138, 44, calc(0.06 + var(--stress-norm) * 0.18)) 42%,
+        rgba(8, 10, 11, calc(0.62 + var(--stress-norm) * 0.24)) 88%
+    );
+    transition: background 0.35s ease;
+    z-index: 2;
+}
+
+.stage-root[data-stress-high="true"] .stage-light-cone {
+    animation: stageLampFlicker 2.6s infinite;
+}
+
+.stage-lamp-fixture {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64px;
+    height: 16px;
+    background: #0c0e0f;
+    border: 1px solid #3c4346;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 4px 18px rgba(224, 173, 88, 0.45);
+    z-index: 4;
+}
+
+/* Kadr podejrzanego (PNG lub SVG fallback) */
+.stage-portrait-wrap {
+    position: relative;
+    height: 168px;
+    width: 220px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1;
+    transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+}
+
+.stage-portrait-img {
+    max-height: 168px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 4px 4px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
+    display: block;
+}
+
+.stage-portrait-svg {
+    width: 185px;
+    height: 166px;
+    display: block;
+}
+
+.stage-empty-chair {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--text-muted, #6f7a7d);
+    font-family: var(--font-typewriter, monospace);
+    font-size: 12px;
+    text-align: center;
+    z-index: 3;
+    padding: 0 16px;
+}
+
+/* Reakcje przestrzenne na VisualCue */
+.stage-root[data-cue="nervous"] .stage-portrait-wrap {
+    animation: stageSubtleTremor 0.42s infinite;
+}
+
+.stage-root[data-cue="sweating"] .stage-portrait-wrap {
+    animation: stageHeavyTremor 0.32s infinite;
+    filter: contrast(1.06) saturate(0.95);
+}
+
+.stage-root[data-cue="angry"] .stage-portrait-wrap {
+    transform: scale(1.04) translateY(-2px);
+    filter: contrast(1.12) sepia(0.14);
+}
+
+.stage-root[data-cue="defensive"] .stage-portrait-wrap {
+    transform: scale(0.96) translateX(6px);
+    filter: brightness(0.9);
+}
+
+.stage-root[data-cue="broken"] .stage-portrait-wrap {
+    transform: translateY(6px) scale(0.97);
+    filter: grayscale(0.35) brightness(0.84);
+}
+
+.stage-root[data-cue="fainting"] .stage-portrait-wrap {
+    transform: rotate(-4deg) translateY(8px) scale(0.95);
+    filter: grayscale(0.6) blur(0.6px) brightness(0.76);
+}
+
+/* Stany terminalne majace priorytet nad scenografia */
+.stage-root[data-terminal="panic"] .stage-portrait-wrap {
+    animation: stageHeavyTremor 0.2s infinite;
+    filter: contrast(1.16) hue-rotate(-8deg);
+}
+
+.stage-root[data-terminal="shut_down"] .stage-portrait-wrap {
+    filter: grayscale(0.85) brightness(0.62);
+}
+
+.stage-root[data-terminal="fainted"] .stage-portrait-wrap {
+    transform: rotate(-7deg) translateY(16px) scale(0.92);
+    filter: grayscale(0.9) blur(1.1px) brightness(0.55);
+}
+
+.stage-root[data-terminal="breakdown"] .stage-portrait-wrap {
+    transform: translateY(5px);
+    filter: contrast(1.05) brightness(0.96);
+}
+
+/* Nakladki HUD wewnatrz kadru */
+.stage-hud-left,
+.stage-hud-right {
+    position: absolute;
+    top: 10px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: var(--font-typewriter, monospace);
+    font-size: 11px;
+}
+
+.stage-hud-left {
+    left: 12px;
+    max-width: 195px;
+}
+
+.stage-hud-right {
+    right: 12px;
+    align-items: flex-end;
+    max-width: 210px;
+}
+
+.stage-pill {
+    background: rgba(12, 15, 16, 0.86);
+    border: 1px solid #3c4548;
+    color: #e6e1d3;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.4px;
+}
+
+.stage-pill.cue-accent {
+    border-color: var(--amber-glow, #c98a2c);
+    color: var(--amber-soft, #e0ad58);
+    font-weight: 700;
+}
+
+.stage-pill.source-pill {
+    font-size: 10px;
+    color: #9aa5a8;
+}
+
+.stage-desk-evidence {
+    position: absolute;
+    bottom: 8px;
+    left: 12px;
+    z-index: 5;
+    background: rgba(24, 20, 14, 0.9);
+    border: 1px solid var(--amber-glow, #c98a2c);
+    color: #f3d59b;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-family: var(--font-typewriter, monospace);
+    font-size: 10.5px;
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stage-terminal-banner {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    z-index: 5;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-family: var(--font-typewriter, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    background: rgba(125, 27, 20, 0.92);
+    border: 1px solid #e05d38;
+    color: #fff;
+}
+
+.stage-terminal-banner.is-success {
+    background: rgba(38, 89, 51, 0.92);
+    border-color: #66c97f;
+}
+
+/* Cienki pasek recznej symulacji mimiki pod kadrem */
+.stage-sim-bar {
+    background: #141819;
+    border-top: 1px solid #2a3134;
+    padding: 6px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-typewriter, monospace);
+    font-size: 10.5px;
+}
+
+.stage-sim-label {
+    color: #828e91;
+    margin-right: 4px;
+    text-transform: uppercase;
+}
+
+.stage-sim-btn {
+    background: #1f2527;
+    color: #b7c2c4;
+    border: 1px solid #353e41;
+    border-radius: 3px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.stage-sim-btn:hover {
+    border-color: var(--amber-glow, #c98a2c);
+    color: #f3e9d2;
+}
+
+.stage-sim-btn.active {
+    background: rgba(201, 138, 44, 0.24);
+    border-color: var(--amber-glow, #c98a2c);
+    color: #ffdfa8;
+    font-weight: 700;
+}
+
+.stage-sim-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@keyframes stageLampFlicker {
+    0%, 92%, 100% { opacity: 1; }
+    94% { opacity: 0.72; }
+    96% { opacity: 0.96; }
+    98% { opacity: 0.65; }
+}
+
+@keyframes stageSubtleTremor {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-1px, 0.5px); }
+    50% { transform: translate(1px, -0.5px); }
+    75% { transform: translate(-0.5px, 0); }
+}
+
+@keyframes stageHeavyTremor {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-2px, 1px); }
+    40% { transform: translate(2px, -1px); }
+    60% { transform: translate(-1.5px, -0.5px); }
+    80% { transform: translate(1.5px, 1px); }
+}

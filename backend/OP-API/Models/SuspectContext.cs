@@ -1,97 +1,91 @@
-using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace OP_API.Models;
-
-public class SuspectContext
+namespace OP_API.Models
 {
-    [JsonPropertyName("info")]
-    public string Info { get; set; } = "Wciel się w rolę suspecta.";
+    /// <summary>
+    /// Kontekst przesłuchania budowany po stronie C# i wysyłany wyłącznie do modelu AI.
+    /// </summary>
+    public class SuspectPromptPayload
+    {
+        [JsonPropertyName("info")]
+        public string Info { get; set; } = "Wciel się w rolę przesłuchiwanego w pokoju przesłuchań Departamentu Bezpieczeństwa (DB) w PRS w 1984 roku.";
 
-    [JsonPropertyName("suspect_id")]
-    public string SuspectId { get; set; } = "";
+        [JsonPropertyName("case_number")]
+        public string CaseNumber { get; set; } = "";
 
-    [JsonPropertyName("suspect_name")]
-    public string SuspectName { get; set; } = "";
+        [JsonPropertyName("suspect_id")]
+        public string SuspectId { get; set; } = "";
 
-    [JsonPropertyName("suspect_surname")]
-    public string SuspectSurname { get; set; } = "";
+        [JsonPropertyName("suspect")]
+        public SuspectProfile Suspect { get; set; } = new();
 
-    [JsonPropertyName("suspect_alias")]
-    public string SuspectAlias { get; set; } = "";
+        [JsonPropertyName("speech_style")]
+        public string SpeechStyle { get; set; } = "";
 
-    [JsonPropertyName("suspect_age")]
-    public int SuspectAge { get; set; }
+        [JsonPropertyName("interrogation_notes")]
+        public string InterrogationNotes { get; set; } = "";
 
-    [JsonPropertyName("suspect_social_status")]
-    public string SuspectSocialStatus { get; set; } = "";
+        [JsonPropertyName("bdi_state")]
+        public BdiPromptState BdiState { get; set; } = new();
 
-    [JsonPropertyName("suspect_description")]
-    public string SuspectDescription { get; set; } = "";
+        [JsonPropertyName("evidence_on_desk")]
+        public EvidenceItem? EvidenceOnDesk { get; set; }
 
-    [JsonPropertyName("suspect_military_record")]
-    public string SuspectMilitaryRecord { get; set; } = "";
+        [JsonPropertyName("earlier_summary")]
+        public string? EarlierSummary { get; set; }
 
-    [JsonPropertyName("suspect_police_record")]
-    public string SuspectPoliceRecord { get; set; } = "";
+        [JsonPropertyName("conversation_history")]
+        public List<TurnHistoryEntry> ConversationHistory { get; set; } = new();
 
-    [JsonPropertyName("suspect_known_vices")]
-    public List<string> SuspectKnownVices { get; set; } = new();
+        [JsonPropertyName("player_input")]
+        public string PlayerInput { get; set; } = "";
+    }
 
-    [JsonPropertyName("suspect_interrogation_notes")]
-    public string SuspectInterrogationNotes { get; set; } = "";
+    /// <summary>
+    /// Warstwowy stan BDI przesłuchiwanego przekazywany modelowi AI w danej turze.
+    /// </summary>
+    public class BdiPromptState
+    {
+        [JsonPropertyName("available_facts")]
+        public List<PublicFact> AvailableFacts { get; set; } = new();
 
-    [JsonPropertyName("bdi_state")]
-    public BdiState BdiState { get; set; } = new();
+        [JsonPropertyName("available_claims")]
+        public List<ActorClaimOption> AvailableClaims { get; set; } = new();
 
-    [JsonPropertyName("recent_turns")]
-    public List<TurnHistory> RecentTurns { get; set; } = new();
+        [JsonPropertyName("desires")]
+        public List<string> Desires { get; set; } = new();
 
-    [JsonPropertyName("evidence_on_desk")]
-    public EvidenceItem? EvidenceOnDesk { get; set; }
+        [JsonPropertyName("active_intention")]
+        public string ActiveIntention { get; set; } = "";
 
-    [JsonPropertyName("player_input")]
-    public string PlayerInput { get; set; } = "";
-}
+        [JsonPropertyName("patience_state")]
+        public string PatienceState { get; set; } = "";
 
-public class BdiState
-{
-    [JsonPropertyName("beliefs")]
-    public List<string> Beliefs { get; set; } = new();
+        [JsonPropertyName("stress_state")]
+        public string StressState { get; set; } = "";
 
-    [JsonPropertyName("desires")]
-    public List<string> Desires { get; set; } = new();
+        [JsonPropertyName("trust_state")]
+        public string TrustState { get; set; } = "";
 
-    [JsonPropertyName("active_intention")]
-    public string ActiveIntention { get; set; } = "";
+        [JsonPropertyName("breakthrough_ready")]
+        public bool BreakthroughReady { get; set; }
 
-    [JsonPropertyName("trust_tier")]
-    public string TrustTier { get; set; } = "";
+        [JsonPropertyName("discussed_topics")]
+        public List<string> DiscussedTopics { get; set; } = new();
+    }
 
-    [JsonPropertyName("fuzzy_receptivity")]
-    public double FuzzyReceptivity { get; set; }
+    /// <summary>
+    /// Dostępne dla aktora roszczenie z puli sprawy (bez ujawniania tajnych faktów przed czasem).
+    /// </summary>
+    public class ActorClaimOption
+    {
+        [JsonPropertyName("claim_id")]
+        public string ClaimId { get; set; } = "";
 
-    [JsonPropertyName("evidence_allows_breakthrough")]
-    public bool EvidenceAllowsBreakthrough { get; set; }
+        [JsonPropertyName("actor_knows_as")]
+        public ActorKnowsAs ActorKnowsAs { get; set; }
 
-    [JsonPropertyName("discussed_topics")]
-    public List<string> DiscussedTopics { get; set; } = new();
-}
-
-public class TurnHistory
-{
-    [JsonPropertyName("player")]
-    public string Player { get; set; } = "";
-
-    [JsonPropertyName("suspect")]
-    public string Suspect { get; set; } = "";
-}
-
-public class EvidenceItem
-{
-    [JsonPropertyName("item_id")]
-    public string ItemId { get; set; } = "";
-
-    [JsonPropertyName("description")]
-    public string Description { get; set; } = "";
+        [JsonPropertyName("summary")]
+        public string Summary { get; set; } = "";
+    }
 }
