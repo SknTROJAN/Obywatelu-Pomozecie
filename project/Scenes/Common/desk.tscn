@@ -58,21 +58,21 @@ position = Vector2(998, 827.99994)
 scale = Vector2(0.409091, 0.40909103)
 texture = ExtResource("5_or844")
 
-[node name="Desk" type="Sprite2D" parent="Furniture" unique_id=1774764728]
-position = Vector2(963.00006, 873)
-scale = Vector2(0.5664062, 0.56640625)
-texture = ExtResource("2_rcw3e")
-
-[node name="SuspectTestButton" type="Button" parent="." unique_id=803617343]
+[node name="SuspectTestButton" type="Button" parent="Furniture" unique_id=803617343]
 editor_description = "TYMCZASOWE: przycisk testowy do inicjalizacji Suspect (HacknPlan #38), usunąć przy AI Controllerze (#37)"
 offset_left = 923.0
-offset_top = 645.0
+offset_top = 520.0
 offset_right = 1073.0
-offset_bottom = 795.0
+offset_bottom = 670.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_susn1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_sush1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_susp1")
 script = ExtResource("8_sus01")
+
+[node name="Desk" type="Sprite2D" parent="Furniture" unique_id=1774764728]
+position = Vector2(963.00006, 873)
+scale = Vector2(0.5664062, 0.56640625)
+texture = ExtResource("2_rcw3e")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=193541911]
 position = Vector2(978, 543)
