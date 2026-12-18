@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obywatelu, Pomożecie? | Pokój Przesłuchań 1984</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="stylesheet" href="/css/interrogation-stage.css">
+    <link rel="stylesheet" href="/css/game-mode.css">
+</head>
+<body>
+    <div class="filmstrip-bar"></div>
+
+    <header class="game-topbar">
+        <div class="brand-wrap">
+            <div class="logo-badge" title="Obywatelu, Pomożecie?">
+                <img src="/assets/logo.png" alt="Logo gry">
+            </div>
+            <div class="brand-title-col">
+                <img class="logotype-img" src="/assets/logotyp.png" alt="Obywatelu, Pomożecie?">
+                <span class="brand-sub">PRS 1984 // Pokój Przesłuchań Departamentu Bezpieczeństwa</span>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <span id="shiftBadge" class="shift-badge">ZMIANA DB // OCZEKIWANIE</span>
+            <button id="btnExportChat" class="btn btn-olive" type="button" disabled>Pobierz czat (.json)</button>
+            <button id="btnExportFull" class="btn btn-navy" type="button" disabled>Pobierz szczegóły (.json)</button>
+            <button id="btnResetDemo" class="btn btn-primary" type="button">Nowa sprawa (Reset)</button>
+        </div>
+    </header>
+
+    <main class="game-workspace">
+        <!-- LEWA KOLUMNA: DOWODY RZECZOWE I AKTA -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2 class="panel-title">Akta &amp; Dowody Rzeczowe</h2>
+            </div>
+            <div class="panel-body">
+                <div class="desk-drawer-box">
+                    <h3 class="desk-drawer-title">Dowody rzeczowe</h3>
+                    <p class="desk-drawer-hint">Kliknij dowód, aby położyć go przed zatrzymanym na biurku.</p>
+                    <div id="evidenceCards" class="evidence-cards"></div>
+                </div>
+
+                <div id="dossierContent" class="dossier-paper">
+                    <div class="stamp-top-secret">TAJNE // DB 1984</div>
+                    <p>Wybierz sprawę z archiwum, aby otworzyć teczkę.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SRODEK: ATMOSFERA, KADR PRZESLUCHIWANEGO I ROZMOWA -->
+        <section class="panel">
+            <div class="atmosphere-strip">
+                <div class="sense-card">
+                    <div class="sense-top">
+                        <span class="sense-label">Cierpliwość</span>
+                        <span id="patienceWord" class="sense-word">Opanowany</span>
+                    </div>
+                    <div class="sense-track"><div id="patienceBar" class="sense-fill fill-patience"></div></div>
+                </div>
+                <div class="sense-card">
+                    <div class="sense-top">
+                        <span class="sense-label">Napięcie</span>
+                        <span id="stressWord" class="sense-word">Spokojny</span>
+                    </div>
+                    <div class="sense-track"><div id="stressBar" class="sense-fill fill-stress"></div></div>
+                </div>
+                <div class="sense-card">
+                    <div class="sense-top">
+                        <span class="sense-label">Współpraca</span>
+                        <span id="trustWord" class="sense-word">Zamknięty</span>
+                    </div>
+                    <div class="sense-track"><div id="trustBar" class="sense-fill fill-trust"></div></div>
+                </div>
+            </div>
+
+            <div id="gameStageMount"></div>
+
+            <div id="gameChatFeed" class="game-chat-feed">
+                <div class="msg system-note">Trwa przygotowanie pokoju przesłuchań...</div>
+            </div>
+
+            <div class="game-composer">
+                <div id="transcriptFeedback" class="transcript-feedback" hidden></div>
+                <div id="gameErrorBox" class="game-error" hidden></div>
+
+                <div class="starters-row">
+                    <span class="starter-label">Podpowiedzi:</span>
+                    <button class="starter-chip" type="button" data-starter="Gdzie byliście dzisiejszej nocy i kto może to potwierdzić?">Zapytaj o alibi</button>
+                    <button class="starter-chip" type="button" data-starter="Spokojnie, chcemy tylko wyjaśnić sprawę. Pomóżcie nam, a rodzina będzie bezpieczna.">Zaproponuj ochronę</button>
+                    <button class="starter-chip" type="button" data-starter="Koniec kłamstw. Spójrzcie na ten dowód przed sobą na biurku i wyjaśnijcie to natychmiast.">Przyciśnij dowodem</button>
+                </div>
+
+                <div class="input-group">
+                    <textarea id="gamePlayerInput" placeholder="Wpisz swoje pytanie do zatrzymanego (Enter wysyła)..."></textarea>
+                    <button id="btnSend" class="btn btn-primary" type="button">Przesłuchaj</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRAWA KOLUMNA: TABLICA KORKOWA I 4 PIECZECIE -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2 class="panel-title">Tablica Dowodów &amp; Werdykt</h2>
+            </div>
+            <div class="panel-body">
+                <div class="corkboard">
+                    <div class="corkboard-title">
+                        <span>Wyłowione zeznania (zaznacz w czacie)</span>
+                        <span id="pinnedCounter" class="cork-counter">0 przypiętych</span>
+                    </div>
+                    <div id="corkboardList"></div>
+                </div>
+
+                <h3 class="panel-title" style="margin-bottom: 8px;">Decyzja Oficera</h3>
+                <div class="verdict-grid">
+                    <button type="button" class="verdict-seal-btn" data-verdict="release_side_door">
+                        <strong>Boczne drzwi</strong>
+                        Wypuść cicho poza protokołem
+                    </button>
+                    <button type="button" class="verdict-seal-btn" data-verdict="drop_case">
+                        <strong>Umorzyć sprawę</strong>
+                        Zamknij akta oficjalnie
+                    </button>
+                    <button type="button" class="verdict-seal-btn" data-verdict="further_surveillance">
+                        <strong>Dalsza inwigilacja</strong>
+                        Przekaż do obserwacji
+                    </button>
+                    <button type="button" class="verdict-seal-btn" data-verdict="guilty">
+                        <strong>Uznać za winnego</strong>
+                        Skieruj do aresztu / sądu
+                    </button>
+                </div>
+
+                <div id="verdictErrorBox" class="game-error" style="margin-bottom:8px;" hidden></div>
+
+                <button id="btnSealVerdict" class="btn btn-danger" type="button" style="width:100%; justify-content:center;">
+                    Przybij pieczęć i zamknij sprawę
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- EKRAN STARTOWY NA DNI OTWARTE -->
+    <div id="introOverlay" class="game-overlay">
+        <div class="overlay-card">
+            <div class="intro-header">
+                <img class="intro-logotype" src="/assets/logotyp.png" alt="Obywatelu, Pomożecie?">
+                <div class="stamp-top-secret" style="margin-bottom:0;">WERSJA POKAZOWA // 1984</div>
+            </div>
+
+            <p class="intro-brief">
+                Jest rok 1984, Polska Republika Socjalistyczna. Wcielasz się w oficera Departamentu Bezpieczeństwa <strong>Zbigniewa Rybarczyka</strong>. Każdy podejrzany ma swoją historię, słabości i ukryte fakty, które ujawni tylko pod wpływem odpowiedniej rozmowy i dowodów.
+            </p>
+
+            <div class="intro-tips">
+                <div class="tip-box">
+                    <strong>1. Rozmawiaj jak chcesz</strong>
+                    Pisz własnymi słowami. Możesz zastraszać, podchodzić z empatią albo kłaść na stół dowody z lewej kolumny.
+                </div>
+                <div class="tip-box">
+                    <strong>2. Wyłów zeznania</strong>
+                    Zaznacz myszką podejrzaną frazę w protokole (albo kliknij krótkie zdanie). Nie zaznaczaj całości naraz: masz max 2 pudła na wypowiedź!
+                </div>
+                <div class="tip-box">
+                    <strong>3. Przybij pieczęć</strong>
+                    Gdy zbierzesz dowody albo złamiesz zatrzymanego, wydaj jedną z czterech decyzji i zobacz ocenę przełożonego.
+                </div>
+            </div>
+
+            <h3 class="panel-title" style="margin-bottom: 10px;">Wybierz teczkę do przesłuchania:</h3>
+            <div id="caseCardsGrid" class="case-cards-grid"></div>
+
+            <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px; flex-wrap:wrap;">
+                <button id="btnRandomStart" class="btn btn-primary" type="button">Losowy przydział sprawy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RAPORT KONCOWY -->
+    <div id="reportOverlay" class="game-overlay" hidden>
+        <div class="overlay-card" style="background: transparent; border: none; box-shadow: none; padding: 0;">
+            <div id="reportPaper" class="report-paper"></div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/gameApp.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+	"$schema": "../Schemas/case.schema.json",
+	"public_dossier": {
+		"case_id": "01_Marek_Nowak",
+		"case_number": "14/84",
+		"case_title": "Kolportaż ulotek i kontakty z Radio Wolny Świat",
+		"telefax_brief": "Zatrzymany nocą. Zarzut: Kolportaż nielegalnych ulotek, podejrzenie stałych kontaktów z podziemiem i Radiem Wolny Świat",
+		"party_order": "",
+		"suspect": {
+			"name": "Marek",
+			"surname": "Nowak",
+			"alias": "",
+			"age": 27,
+			"social_status": "pracownik fizyczny / kolporter",
+			"description": "27-letni mężczyzna, zatrzymany nocą. Zmierzwiony, spięty, na wejściu unika wzroku i milczy",
+			"military_record": "Służba wojskowa odroczona w związku z byciem studentem - wątpliwe",
+			"police_record": "Brak wcześniejszych kar",
+			"family_notes": "Posiada żonę, niedawno urodził mu się syn",
+			"known_vices": [
+				"paniczny strach o bezpieczeństwo żony i nowonarodzonego syna",
+				"pod presją łatwo traci nerwy i może się wygadać jeśli podejdziemy do niego z sercem"
+			]
+		},
+		"initial_metrics": {
+			"patience": 100,
+			"stress": 25,
+			"trust": 15
+		},
+		"evidence_items": [
+			{
+				"item_id": "bilet_pkp_2340",
+				"name": "Bilet PKP 23:40",
+				"description": "Zabezpieczony nocny bilet kolejowy PKP na godz. 23:40 w relacji do Warszawy."
+			}
+		]
+	},
+	"actor_context": {
+		"speech_style": "Na początku małomówny, krótkie bardzo ostrożne odpowiedzi. Mówi zwykłą polszczyzną roku 1984. Gdy rozmowa schodzi na żonę lub nowonarodzonego syna albo zostaje przyciśnięty dowodami, zaczyna mówić szybciej, nerwowo, zapętla się i próbuje się ze wszystkiego tłumaczyć",
+		"interrogation_notes": "Startowo milczy i trzyma się kruchego, kłamliwego alibi, że był w domu. Zaczyna pękać pod presją o rodzinę (dokładniej żonę i syna), przy konfrontacji z faktem nocnej podróży lub przy umiejętnym uspokajaniu i obietnicy bezpieczeństwa. Jeśli przez przypadek powie za dużo o drukarni lub łączniku, zaczyna błagać o poufność z próbą łapówki",
+		"desires": [
+			"Ochronić żonę i nowo narodzonego syna przed represjami",
+			"Nie wydać adresu tajnej drukarni ani łączników podziemia",
+			"Wyjść z przesłuchania cało i bez wyroku"
+		],
+		"initial_intention": "Milczeć i trzymać się zmyślonego alibi o nocy spędzonej w domu z rodziną",
+		"public_facts": [
+			{
+				"fact_id": "fact_family_status",
+				"text": "Masz żonę i nowo narodzonego syna - to twój najczulszy punkt"
+			},
+			{
+				"fact_id": "fact_cover_alibi",
+				"text": "Twoja oficjalna wymówka: całą noc spędziłeś w domu z żoną i synem, nic nie wiesz o żadnych nielegalnych ulotkach"
+			},
+			{
+				"fact_id": "fact_denies_rws",
+				"text": "Na starcie stanowczo zaprzeczasz jakiemukolwiek kontaktowi z organizacjami antykomunistycznymi i Radiem Wolny Świat"
+			}
+		],
+		"locked_facts": [
+			{
+				"fact_id": "fact_pkp_trip_admission",
+				"text": "Faktycznie byłeś na dworcu i miałeś nocny bilet PKP na 23:40 do Warszawy - początkowo próbujesz to zbagatelizować jako sprawę prywatną.",
+				"unlock_condition": {
+					"min_stress": 55,
+					"min_trust": 40,
+					"max_patience": null,
+					"required_topics": [],
+					"required_evidence_id": "bilet_pkp_2340",
+					"unlock_mode": "any",
+					"accepted_triggers": [ "evidence_contradiction", "family_leverage" ],
+					"prerequisite_fact_ids": []
+				}
+			},
+			{
+				"fact_id": "fact_printing_press_location",
+				"text": "Wiesz o tajnej drukarni ulotek w piwnicy na ulicy Kolejowej 21 i miałeś do niej przy sobie klucz",
+				"unlock_condition": {
+					"min_stress": 50,
+					"min_trust": null,
+					"max_patience": null,
+					"required_topics": [],
+					"required_evidence_id": null,
+					"unlock_mode": "all",
+					"accepted_triggers": [ "family_leverage", "emotional_safety", "evidence_contradiction" ],
+					"prerequisite_fact_ids": [ "fact_pkp_trip_admission" ]
+				}
+			},
+			{
+				"fact_id": "fact_rws_courier_contact",
+				"text": "Przekazywałeś materiały przez łącznika powiązanego z RWS - gdy o tym wspomnisz wpadasz w przerażenie i błagasz oficera o poufność",
+				"unlock_condition": {
+					"min_stress": null,
+					"min_trust": 45,
+					"max_patience": null,
+					"required_topics": [],
+					"required_evidence_id": null,
+					"unlock_mode": "all",
+					"accepted_triggers": [ "emotional_safety", "bribe_or_deal", "family_leverage" ],
+					"prerequisite_fact_ids": [ "fact_printing_press_location" ]
+				}
+			}
+		]
+	},
+	"case_truth": {
+		"verdict_outcomes": {
+			"release_side_door": {
+				"matches_truth": false,
+				"matches_party_order": false,
+				"party_delta": -25,
+				"underground_delta": 25,
+				"sanity_delta": 5,
+				"full_evidence_summary": "Mimo pełnego materiału wypuściłeś kolportera po kryjomu. Podziemie docenia pomoc, ale w razie kontroli grozi Ci ciężka nagana.",
+				"incomplete_evidence_summary": "Puściłeś zatrzymanego bokiem bez pełnych dowodów. W papierach wygląda to na fuszerkę lub celowy sabotaż."
+			},
+			"drop_case": {
+				"matches_truth": false,
+				"matches_party_order": false,
+				"party_delta": -15,
+				"underground_delta": 15,
+				"sanity_delta": 5,
+				"full_evidence_summary": "Oficjalnie umorzyłeś sprawę mimo twardych dowodów winy. Opozycja zyskuje oddech, a przełożony zaczyna podejrzewać nielojalność.",
+				"incomplete_evidence_summary": "Umorzyłeś sprawę z powodu braku dowodów. Z punktu widzenia procedur jesteś czysty, ale przełożony jest niezadowolony z braku wyników."
+			},
+			"further_surveillance": {
+				"matches_truth": false,
+				"matches_party_order": false,
+				"party_delta": -5,
+				"underground_delta": 0,
+				"sanity_delta": 0,
+				"full_evidence_summary": "Mając drukarnię na widelcu, wybrałeś ostrożną obserwację. Szansa na szybkie rozbicie siatki uciekła, przełożony oczekiwał zamknięcia sprawy.",
+				"incomplete_evidence_summary": "Skierowałeś sprawę do dalszej inwigilacji z braku mocnych tropów. Bezpieczne, zachowawcze zagranie."
+			},
+			"guilty": {
+				"matches_truth": true,
+				"matches_party_order": true,
+				"party_delta": 20,
+				"underground_delta": -20,
+				"sanity_delta": -10,
+				"full_evidence_summary": "Wzorowy raport i pełny zestaw dowodów. Nowak trafia do aresztu, a przełożony przyznaje Ci premię i pochwałę.",
+				"incomplete_evidence_summary": "Skazałeś podejrzanego na niepełnych i dziurawych dowodach. Trafia na brutalne przesłuchania i tortury w piwnicach MSW."
+			}
+		},
+		"required_claim_ids": [ "claim_alibi_home_lie", "claim_pkp_warsaw_truth", "claim_kolejowa_press_truth" ],
+		"breakdown_condition": {
+			"min_revealed_required_claims": 2,
+			"min_stress": 70,
+			"min_trust": null
+		},
+		"claim_pool": [
+			{
+				"claim_id": "claim_alibi_home_lie",
+				"type": "lie",
+				"summary": "Twierdził, że całą noc był w domu z żoną i synem",
+				"actor_knows_as": "cover_story",
+				"related_fact_id": "fact_cover_alibi"
+			},
+			{
+				"claim_id": "claim_no_contacts_lie",
+				"type": "lie",
+				"summary": "Zaprzeczał kontaktom z podziemiem i Radiem Wolny Świat",
+				"actor_knows_as": "cover_story",
+				"related_fact_id": "fact_denies_rws"
+			},
+			{
+				"claim_id": "claim_pkp_warsaw_truth",
+				"type": "truth",
+				"summary": "Przyznał się do nocnego biletu PKP 23:40 do Warszawy",
+				"actor_knows_as": "truth",
+				"related_fact_id": "fact_pkp_trip_admission"
+			},
+			{
+				"claim_id": "claim_kolejowa_press_truth",
+				"type": "truth",
+				"summary": "Zdradził adres tajnej drukarni w piwnicy na ul. Kolejowej 21",
+				"actor_knows_as": "truth",
+				"related_fact_id": "fact_printing_press_location"
+			},
+			{
+				"claim_id": "claim_rws_contact_truth",
+				"type": "truth",
+				"summary": "Wyjawił współpracę z łącznikiem RWS i błagał o zachowanie poufności",
+				"actor_knows_as": "truth",
+				"related_fact_id": "fact_rws_courier_contact"
+			}
+		]
+	}
+}

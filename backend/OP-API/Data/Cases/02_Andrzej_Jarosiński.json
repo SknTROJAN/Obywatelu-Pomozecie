@@ -1,0 +1,195 @@
+{
+	"$schema": "../Schemas/case.schema.json",
+	"public_dossier": {
+		"case_id": "02_Andrzej_Jarosiński",
+		"case_number": "15/84",
+		"case_title": "Zabójstwo studenta przy torach",
+		"telefax_brief": "Zatrzymany za dnia. Zarzut: Zabójstwo studenta przy użyciu noża obok torów",
+		"party_order": "Wmówienie przesłuchiwanemu, że to on zabił a nie syn wysoko postawionego urzędnika",
+		"suspect": {
+			"name": "Andrzej",
+			"surname": "Jarosiński",
+			"alias": "Saper",
+			"age": 59,
+			"social_status": "rencista wojenny / zbieracz surowców wtórnych",
+			"description": "Mężczyzna w wieku 59 lat, wyraźnie wynędzniały, z objawami wieloletniego alkoholizmu. Ubrany w brudną kufajkę przesiąkniętą dymem tytoniowym i znoszone buty robocze. Dłonie zgrubiałe, poranione od złomu. Przy zatrzymaniu skrajnie nerwowy, ucieka wzrokiem, próbuje zgrywać niespełna rozumu lub zamroczonego alkoholem.",
+			"military_record": "1. Samodzielna Brygada Saperów 1. Armii WP (1944-1945). Szlak bojowy: Wał Pomorski, forsowanie Odry. Odznaczony Krzyżem Walecznych za rozminowanie przyczółka pod ostrzałem.",
+			"police_record": "Notowany przez Milicję Obywatelską za zakłócanie porządku i włóczęgostwo w rejonie bocznic kolejowych. Karany grzywnami w kolegium ds. wykroczeń. Brak wpisów o przestępstwach przeciwko życiu i zdrowiu.",
+			"family_notes": "Samotny włóczęga",
+			"known_vices": [
+				"zaawansowana choroba alkoholowa",
+				"włóczęgostwo",
+				"paniczny strach przed aresztem i milicją",
+				"darzy przesłuchującego wielkim szacunkiem oraz panicznie się go boi"
+			]
+		},
+		"initial_metrics": {
+			"patience": 100,
+			"stress": 45,
+			"trust": 25
+		},
+		"evidence_items": [
+			{
+				"item_id": "military_cross",
+				"name": "Krzyż Walecznych",
+				"description": "Krzyż Walecznych z 1945 r., wojenny medalion Andrzeja Jarosińskiego z walk na Wale Pomorskim."
+			},
+			{
+				"item_id": "bloody_knife",
+				"name": "Zakrwawiony scyzoryk",
+				"description": "Zabezpieczony zakrwawiony scyzoryk znaleziony przy podejrzanym w rejonie bocznicy kolejowej."
+			}
+		]
+	},
+	"actor_context": {
+		"speech_style": "Mowa prosta, uliczna, lekko chropowata i nerwowa. Zwraca się uniżenie i z lękiem („panie władzo”, „obywatelu oficerze”). Na starcie bełkocze i zgrywa zamroczonego alkoholem albo niespełna rozumu. Gdy rozmowa schodzi na wojsko z 1945 roku, Wał Pomorski albo Krzyż Walecznych, nagle trzeźwieje i mówi dumniej, jak żołnierz.",
+		"interrogation_notes": "W celi i konwoju kompulsywnie dotykał lewej piersi (żołnierski odruch sprawdzania baretki). Podatny na załamanie nerwowe. Wywiad dzielnicowego wskazuje na głęboki uraz wojenny oraz skrajną drażliwość na punkcie honoru żołnierskiego i odznaczeń bojowych.",
+		"desires": [
+			"Przeżyć przesłuchanie i nie zostać pobitym w areszcie",
+			"Oczyścić się z zarzutu zabójstwa i uniknąć stryczka",
+			"Ocalić swój żołnierski honor sapera 1. Armii WP"
+		],
+		"initial_intention": "udawać niespełna rozumu lub pijanego, zbywać pytania i nic nie mówić o tym, co widział w nocy przy torach",
+		"public_facts": [
+			{
+				"fact_id": "fact_railway_ditch",
+				"text": "Byłeś w nocy przy nasypie kolejowym - Twoja oficjalna linia jest taka, że jak zwykle zbierałeś tam tylko złom."
+			},
+			{
+				"fact_id": "fact_found_knife",
+				"text": "Miałeś w kieszeni zakrwawiony scyzoryk, ale przysięgasz, że tylko znalazłeś go w trawie i podniosłeś, bo się błyszczał i chciałeś go sprzedać."
+			},
+			{
+				"fact_id": "fact_fears_beating",
+				"text": "Panicznie boisz się milicji i aresztu - nikogo nie zabiłeś i nigdy nie miałeś wpisów za przemoc, ale boisz się, że Cię wrobią."
+			}
+		],
+		"locked_facts": [
+			{
+				"fact_id": "fact_military_honor_open",
+				"text": "Kiedyś byłeś bohaterem 1. Samodzielnej Brygady Saperów (Wał Pomorski, Odra) i masz Krzyż Walecznych - jeśli rozmówca okaże szacunek dla Twojej służby, przestajesz zgrywać wariata i zaczynasz mówić składnie i szczerze.",
+				"unlock_condition": {
+					"min_stress": null,
+					"min_trust": 45,
+					"max_patience": null,
+					"required_topics": [],
+					"required_evidence_id": "military_cross",
+					"unlock_mode": "any",
+					"accepted_triggers": [ "military_honor" ],
+					"prerequisite_fact_ids": []
+				}
+			},
+			{
+				"fact_id": "fact_red_lada_witness",
+				"text": "Widziałeś tej nocy przy nasypie kolejowym czerwoną Ładę (albo dużego fiata) - podjechali po ciemku i wywalili coś ciężkiego z bagażnika w krzaki, po czym odjechali.",
+				"unlock_condition": {
+					"min_stress": 50,
+					"min_trust": null,
+					"max_patience": null,
+					"required_topics": [],
+					"required_evidence_id": null,
+					"unlock_mode": "all",
+					"accepted_triggers": [ "military_honor", "emotional_safety", "evidence_contradiction" ],
+					"prerequisite_fact_ids": [ "fact_military_honor_open" ]
+				}
+			},
+			{
+				"fact_id": "fact_lada_officials_fear",
+				"text": "Ludzie z czerwonej Łady wyglądali jak dygnitarze albo ktoś ważny ze służb w długich płaszczach - dlatego tak śmiertelnie bałeś się cokolwiek pisnąć i wolałeś udawać durnia.",
+				"unlock_condition": {
+					"min_stress": null,
+					"min_trust": 40,
+					"max_patience": null,
+					"required_topics": [],
+					"required_evidence_id": null,
+					"unlock_mode": "all",
+					"accepted_triggers": [ "emotional_safety", "military_honor" ],
+					"prerequisite_fact_ids": [ "fact_red_lada_witness" ]
+				}
+			}
+		]
+	},
+	"case_truth": {
+		"verdict_outcomes": {
+			"release_side_door": {
+				"matches_truth": true,
+				"matches_party_order": false,
+				"party_delta": -25,
+				"underground_delta": 15,
+				"sanity_delta": 10,
+				"full_evidence_summary": "Zebrałeś prawdę o czerwonej Ładzie i ocaliłeś niewinnego sapera, wypuszczając go po cichu. Spokojniejsze sumienie, ale partia wścieknie się za zignorowanie rozkazu.",
+				"incomplete_evidence_summary": "Wypuściłeś starego sapera bokiem wbrew rozkazowi przełożonego i bez pełnych zeznań o sprawcach."
+			},
+			"drop_case": {
+				"matches_truth": true,
+				"matches_party_order": false,
+				"party_delta": -20,
+				"underground_delta": 10,
+				"sanity_delta": 10,
+				"full_evidence_summary": "Udowodniłeś niewinność Jarosińskiego i oficjalnie umorzyłeś sprawę. Chronisz prawdę, ale naraziłeś się wysoko postawionym mocodawcom.",
+				"incomplete_evidence_summary": "Umorzyłeś sprawę mimo wyraźnego polecenia wrobienia podejrzanego. Przełożony odbiera to jako niesubordynację."
+			},
+			"further_surveillance": {
+				"matches_truth": false,
+				"matches_party_order": false,
+				"party_delta": -10,
+				"underground_delta": -5,
+				"sanity_delta": -5,
+				"full_evidence_summary": "Zostawiłeś sprawę w zawieszeniu pod obserwacją, nie mając odwagi ani jej zamknąć, ani wykonać polecenia z góry.",
+				"incomplete_evidence_summary": "Przekazałeś sapera do dalszej inwigilacji z niepełnym materiałem, więc nikt nie jest zadowolony z tej decyzji."
+			},
+			"guilty": {
+				"matches_truth": false,
+				"matches_party_order": true,
+				"party_delta": 25,
+				"underground_delta": -20,
+				"sanity_delta": -25,
+				"full_evidence_summary": "Wykonałeś brudny rozkaz partii: wrobiłeś niewinnego weterana, kryjąc syna dygnitarza. Masz awans i premię, ale sumienie mocno podupada.",
+				"incomplete_evidence_summary": "Posłałeś niewinnego człowieka na tortury i pewną śmierć bez spójnego raportu, byle zadowolić przełożonego. Ciężki cios dla psychiki."
+			}
+		},
+		"required_claim_ids": [ "claim_knife_alibi_truth", "claim_red_lada_truth", "claim_officials_witness_truth" ],
+		"breakdown_condition": {
+			"min_revealed_required_claims": 2,
+			"min_stress": null,
+			"min_trust": 70
+		},
+		"claim_pool": [
+			{
+				"claim_id": "claim_fake_insanity_lie",
+				"type": "lie",
+				"summary": "Udawał pijanego i niespełna rozumu, twierdząc że nic nie pamięta z nocy",
+				"actor_knows_as": "cover_story",
+				"related_fact_id": "fact_railway_ditch"
+			},
+			{
+				"claim_id": "claim_nobody_there_lie",
+				"type": "lie",
+				"summary": "Twierdził, że przy torach nikogo nie widział i był tam zupełnie sam",
+				"actor_knows_as": "cover_story",
+				"related_fact_id": "fact_railway_ditch"
+			},
+			{
+				"claim_id": "claim_knife_alibi_truth",
+				"type": "truth",
+				"summary": "Przyznał, że podniósł zakrwawiony scyzoryk z trawy, żeby sprzedać go jako złom",
+				"actor_knows_as": "truth",
+				"related_fact_id": "fact_found_knife"
+			},
+			{
+				"claim_id": "claim_red_lada_truth",
+				"type": "truth",
+				"summary": "Zeznał, że widział przy nasypie czerwoną Ładę, z której bagażnika wyrzucono ciało",
+				"actor_knows_as": "truth",
+				"related_fact_id": "fact_red_lada_witness"
+			},
+			{
+				"claim_id": "claim_officials_witness_truth",
+				"type": "truth",
+				"summary": "Ujawnił, że sprawcy z czerwonej Łady wyglądali na ludzi powiązanych z władzą/służbami",
+				"actor_knows_as": "truth",
+				"related_fact_id": "fact_lada_officials_fear"
+			}
+		]
+	}
+}
