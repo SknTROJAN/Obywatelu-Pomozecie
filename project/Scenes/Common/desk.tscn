@@ -8,15 +8,16 @@
 [ext_resource type="Texture2D" uid="uid://c18sapulwe8k2" path="res://Assets/chair.png" id="5_or844"]
 [ext_resource type="Script" uid="uid://hsvwifs5iddy" path="res://Scripts/DeskScene/UserForm.cs" id="7_or844"]
 [ext_resource type="Script" uid="uid://c1ns6tfkal3mb" path="res://Scripts/DeskScene/SuspectTestButton.cs" id="8_sus01"]
+[ext_resource type="Script" uid="uid://obe0pvj43ybu" path="res://Scripts/Core/PlayerState.cs" id="9_2ru52"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_susn1"]
 bg_color = Color(0.5, 0.2, 0.75, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sush1"]
-bg_color = Color(0.6, 0.3, 0.85, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_susp1"]
 bg_color = Color(0.4, 0.12, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sush1"]
+bg_color = Color(0.6, 0.3, 0.85, 1)
 
 [node name="Desk" type="Node2D" unique_id=277228725]
 
@@ -65,8 +66,8 @@ offset_top = 520.0
 offset_right = 1073.0
 offset_bottom = 670.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_susn1")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sush1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_susp1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sush1")
 script = ExtResource("8_sus01")
 
 [node name="Desk" type="Sprite2D" parent="Furniture" unique_id=1774764728]
@@ -106,3 +107,6 @@ offset_bottom = 1037.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Zatwierdź"
+
+[node name="PlayerState" type="Node2D" parent="." unique_id=1941030897]
+script = ExtResource("9_2ru52")
